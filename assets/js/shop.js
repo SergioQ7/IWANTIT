@@ -30,7 +30,7 @@
     if (st.sale) p.set('ofertas', '1');
     if (st.q) p.set('q', st.q);
     if (st.sort) p.set('orden', st.sort);
-    history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : ''));
+    try { history.replaceState(null, '', location.pathname + (p.toString() ? '?' + p : '')); } catch (e) { /* navegador sin historial */ }
   }
 
   function render(data) {
