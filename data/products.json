@@ -1,0 +1,589 @@
+{
+  "config": {
+    "storeName": "I WANT IT",
+    "tagline": "¿Lo quieres? Lo tienes",
+    "currency": "COP",
+    "whatsapp": "573244440081",
+    "instagram": "iwantit_killa",
+    "email": "",
+    "shipping": {
+      "flatRate": 15000,
+      "freeShippingFrom": 250000,
+      "estimate": "2 a 5 días hábiles"
+    },
+    "maxQtyPerItem": 10
+  },
+  "categories": [
+    {
+      "id": "perfumes",
+      "name": "Perfumes",
+      "description": "Fragancias que dejan huella."
+    },
+    {
+      "id": "camisas",
+      "name": "Camisas",
+      "description": "Camisas y camisetas con carácter."
+    }
+  ],
+  "products": [
+    {
+      "id": "noir-intense",
+      "name": "Noir Intense",
+      "category": "perfumes",
+      "type": "Eau de Parfum",
+      "gender": "Hombre",
+      "price": 189000,
+      "variants": [
+        {
+          "id": "50ml",
+          "label": "50 ml",
+          "price": 189000
+        },
+        {
+          "id": "100ml",
+          "label": "100 ml",
+          "price": 259000
+        }
+      ],
+      "images": [
+        "/assets/img/products/noir.webp",
+        "/assets/img/products/noir-alt.webp"
+      ],
+      "badges": [
+        "Nuevo"
+      ],
+      "featured": true,
+      "short": "Oscuro, magnético y elegante. Para las noches que se recuerdan.",
+      "description": "Un perfume amaderado especiado con una salida vibrante de bergamota y pimienta negra que evoluciona hacia un corazón de lavanda y cuero, y se asienta sobre un fondo cálido de ámbar y vetiver. Larga duración y proyección moderada-alta.",
+      "notes": {
+        "salida": "Bergamota, pimienta negra",
+        "corazon": "Lavanda, cuero",
+        "fondo": "Ámbar, vetiver"
+      },
+      "details": [
+        "Concentración: Eau de Parfum",
+        "Duración: 8 a 10 horas",
+        "Ocasión: noche, eventos"
+      ]
+    },
+    {
+      "id": "ambre-dore",
+      "name": "Ambre Doré",
+      "category": "perfumes",
+      "type": "Eau de Parfum",
+      "gender": "Unisex",
+      "price": 179000,
+      "variants": [
+        {
+          "id": "50ml",
+          "label": "50 ml",
+          "price": 179000
+        },
+        {
+          "id": "100ml",
+          "label": "100 ml",
+          "price": 239000
+        }
+      ],
+      "images": [
+        "/assets/img/products/ambre.webp",
+        "/assets/img/products/ambre-alt.webp"
+      ],
+      "badges": [],
+      "featured": true,
+      "short": "Ámbar luminoso y vainilla. Calidez que abraza.",
+      "description": "Oriental cálido con azafrán y mandarina en la salida, un corazón de ámbar y rosa, y un fondo envolvente de vainilla y benjuí. Ideal para clima frío y ocasiones especiales.",
+      "notes": {
+        "salida": "Azafrán, mandarina",
+        "corazon": "Ámbar, rosa",
+        "fondo": "Vainilla, benjuí"
+      },
+      "details": [
+        "Concentración: Eau de Parfum",
+        "Duración: 8 horas",
+        "Ocasión: tarde y noche"
+      ]
+    },
+    {
+      "id": "rose-velours",
+      "name": "Rose Velours",
+      "category": "perfumes",
+      "type": "Eau de Parfum",
+      "gender": "Mujer",
+      "price": 169000,
+      "compareAt": 199000,
+      "variants": [
+        {
+          "id": "50ml",
+          "label": "50 ml",
+          "price": 169000,
+          "compareAt": 199000
+        },
+        {
+          "id": "100ml",
+          "label": "100 ml",
+          "price": 229000,
+          "compareAt": 269000
+        }
+      ],
+      "images": [
+        "/assets/img/products/rose.webp",
+        "/assets/img/products/rose-alt.webp"
+      ],
+      "badges": [],
+      "featured": true,
+      "short": "Floral frutal, suave como el terciopelo.",
+      "description": "Lichi y pera jugosa abren paso a un ramo de rosa damascena y peonía, sobre una estela de almizcle y sándalo. Femenino, moderno y fácil de llevar todos los días.",
+      "notes": {
+        "salida": "Lichi, pera",
+        "corazon": "Rosa damascena, peonía",
+        "fondo": "Almizcle, sándalo"
+      },
+      "details": [
+        "Concentración: Eau de Parfum",
+        "Duración: 6 a 8 horas",
+        "Ocasión: día y oficina"
+      ]
+    },
+    {
+      "id": "oud-royal",
+      "name": "Oud Royal",
+      "category": "perfumes",
+      "type": "Extrait de Parfum",
+      "gender": "Unisex",
+      "price": 219000,
+      "variants": [
+        {
+          "id": "50ml",
+          "label": "50 ml",
+          "price": 219000
+        },
+        {
+          "id": "100ml",
+          "label": "100 ml",
+          "price": 319000
+        }
+      ],
+      "images": [
+        "/assets/img/products/oud.webp",
+        "/assets/img/products/oud-alt.webp"
+      ],
+      "badges": [
+        "Edición limitada"
+      ],
+      "featured": true,
+      "short": "Oud intenso con alma árabe. Presencia absoluta.",
+      "description": "Cardamomo especiado sobre un corazón profundo de oud y rosa, con un fondo de pachulí y cuero. Concentración extrait para máxima duración y una estela inolvidable.",
+      "notes": {
+        "salida": "Cardamomo, azafrán",
+        "corazon": "Oud, rosa",
+        "fondo": "Pachulí, cuero"
+      },
+      "details": [
+        "Concentración: Extrait de Parfum",
+        "Duración: 10 a 12 horas",
+        "Ocasión: noche"
+      ]
+    },
+    {
+      "id": "azur-sport",
+      "name": "Azur Sport",
+      "category": "perfumes",
+      "type": "Eau de Toilette",
+      "gender": "Hombre",
+      "price": 159000,
+      "variants": [
+        {
+          "id": "100ml",
+          "label": "100 ml",
+          "price": 159000
+        },
+        {
+          "id": "200ml",
+          "label": "200 ml",
+          "price": 219000
+        }
+      ],
+      "images": [
+        "/assets/img/products/azur.webp",
+        "/assets/img/products/azur-alt.webp"
+      ],
+      "badges": [],
+      "featured": false,
+      "short": "Fresco, cítrico y marino. Energía para todo el día.",
+      "description": "Limón y menta en la salida, notas marinas en el corazón y un fondo limpio de cedro y almizcle. Perfecto para clima cálido y uso diario.",
+      "notes": {
+        "salida": "Limón, menta",
+        "corazon": "Notas marinas",
+        "fondo": "Cedro, almizcle"
+      },
+      "details": [
+        "Concentración: Eau de Toilette",
+        "Duración: 5 a 6 horas",
+        "Ocasión: día, deporte"
+      ]
+    },
+    {
+      "id": "blanc-musc",
+      "name": "Blanc Musc",
+      "category": "perfumes",
+      "type": "Eau de Parfum",
+      "gender": "Mujer",
+      "price": 159000,
+      "variants": [
+        {
+          "id": "50ml",
+          "label": "50 ml",
+          "price": 159000
+        },
+        {
+          "id": "100ml",
+          "label": "100 ml",
+          "price": 209000
+        }
+      ],
+      "images": [
+        "/assets/img/products/blanc.webp",
+        "/assets/img/products/blanc-alt.webp"
+      ],
+      "badges": [
+        "Nuevo"
+      ],
+      "featured": false,
+      "short": "Almizcle blanco y flor de algodón. Limpio y sofisticado.",
+      "description": "Una fragancia de piel limpia: flor de algodón y jazmín sobre un fondo cremoso de almizcle blanco. Discreta, elegante y adictiva.",
+      "notes": {
+        "salida": "Flor de algodón",
+        "corazon": "Jazmín",
+        "fondo": "Almizcle blanco"
+      },
+      "details": [
+        "Concentración: Eau de Parfum",
+        "Duración: 6 horas",
+        "Ocasión: todo momento"
+      ]
+    },
+    {
+      "id": "camiseta-essential-blanca",
+      "name": "Camiseta Essential Blanca",
+      "category": "camisas",
+      "type": "Camiseta",
+      "gender": "Hombre",
+      "price": 79000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "/assets/img/products/essential-blanca.webp",
+        "/assets/img/products/essential-blanca-alt.webp"
+      ],
+      "badges": [],
+      "featured": true,
+      "short": "Algodón peinado de alto gramaje. El básico perfecto.",
+      "description": "Camiseta de cuello redondo en algodón peinado 100 %, tejido de alto gramaje que no transparenta y mantiene la forma lavado tras lavado.",
+      "details": [
+        "100 % algodón peinado",
+        "Fit regular",
+        "Lavar a máquina en frío"
+      ]
+    },
+    {
+      "id": "camiseta-essential-negra",
+      "name": "Camiseta Essential Negra",
+      "category": "camisas",
+      "type": "Camiseta",
+      "gender": "Hombre",
+      "price": 79000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "/assets/img/products/essential-negra.webp",
+        "/assets/img/products/essential-negra-alt.webp"
+      ],
+      "badges": [],
+      "featured": true,
+      "short": "Negro profundo que no se destiñe.",
+      "description": "La versión en negro de nuestro básico favorito: algodón peinado de alto gramaje con teñido de larga duración.",
+      "details": [
+        "100 % algodón peinado",
+        "Fit regular",
+        "Lavar del revés en frío"
+      ]
+    },
+    {
+      "id": "camiseta-contraste",
+      "name": "Camiseta Contraste",
+      "category": "camisas",
+      "type": "Camiseta",
+      "gender": "Hombre",
+      "price": 95000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/img/products/contraste.webp",
+        "/assets/img/products/contraste-alt.webp"
+      ],
+      "badges": [
+        "Nuevo"
+      ],
+      "featured": false,
+      "short": "Detalles en contraste para un look urbano.",
+      "description": "Camiseta negra con ribetes en contraste en cuello y hombros. Corte relajado para el día a día con estilo.",
+      "details": [
+        "Algodón 95 % / elastano 5 %",
+        "Fit relajado",
+        "Lavar en frío"
+      ]
+    },
+    {
+      "id": "polo-pique",
+      "name": "Polo Piqué Premium",
+      "category": "camisas",
+      "type": "Polo",
+      "gender": "Hombre",
+      "price": 119000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Coral",
+          "hex": "#f0745e"
+        },
+        {
+          "name": "Verde",
+          "hex": "#14a37f"
+        },
+        {
+          "name": "Gris",
+          "hex": "#9a9a98"
+        },
+        {
+          "name": "Azul",
+          "hex": "#7d9bb0"
+        }
+      ],
+      "images": [
+        "/assets/img/products/polo.webp",
+        "/assets/img/products/polo-alt.webp"
+      ],
+      "badges": [],
+      "featured": true,
+      "short": "Tejido piqué transpirable, cuello que no se deforma.",
+      "description": "Polo clásico en algodón piqué con cuello y puños tejidos. Elegante para la oficina y cómodo para el fin de semana.",
+      "details": [
+        "100 % algodón piqué",
+        "Fit slim",
+        "Disponible en 4 colores"
+      ]
+    },
+    {
+      "id": "camisa-oxford-celeste",
+      "name": "Camisa Oxford Celeste",
+      "category": "camisas",
+      "type": "Camisa",
+      "gender": "Hombre",
+      "price": 149000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/img/products/oxford.webp",
+        "/assets/img/products/oxford-alt.webp"
+      ],
+      "badges": [],
+      "featured": true,
+      "short": "La camisa que combina con todo.",
+      "description": "Camisa Oxford de manga larga en tono celeste, con cuello abotonado y tejido suave. Funciona con jean, chino o traje.",
+      "details": [
+        "100 % algodón Oxford",
+        "Fit slim",
+        "Planchado fácil"
+      ]
+    },
+    {
+      "id": "camisa-blanca-clasica",
+      "name": "Camisa Blanca Clásica",
+      "category": "camisas",
+      "type": "Camisa",
+      "gender": "Hombre",
+      "price": 139000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL",
+        "XXL"
+      ],
+      "images": [
+        "/assets/img/products/blanca.webp",
+        "/assets/img/products/blanca-alt.webp"
+      ],
+      "badges": [],
+      "featured": false,
+      "short": "Impecable para la oficina y los eventos.",
+      "description": "Camisa blanca de vestir con cuello italiano y tela de algodón con leve elasticidad para mayor comodidad.",
+      "details": [
+        "Algodón 97 % / elastano 3 %",
+        "Fit slim",
+        "Cuello italiano"
+      ]
+    },
+    {
+      "id": "camisa-negra-slim",
+      "name": "Camisa Negra Slim",
+      "category": "camisas",
+      "type": "Camisa",
+      "gender": "Hombre",
+      "price": 145000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/img/products/negra-slim.webp",
+        "/assets/img/products/negra-slim-alt.webp"
+      ],
+      "badges": [],
+      "featured": false,
+      "short": "Negro total para una noche elegante.",
+      "description": "Camisa negra de corte slim con botones ocultos al tono. Ideal bajo un blazer o sola para salir.",
+      "details": [
+        "Algodón 97 % / elastano 3 %",
+        "Fit slim",
+        "Botones al tono"
+      ]
+    },
+    {
+      "id": "camisa-estampada",
+      "name": "Camisa Estampada Denim",
+      "category": "camisas",
+      "type": "Camisa",
+      "gender": "Hombre",
+      "price": 139000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/img/products/estampada.webp",
+        "/assets/img/products/estampada-alt.webp"
+      ],
+      "badges": [],
+      "featured": false,
+      "short": "Microestampado sobre azul denim.",
+      "description": "Camisa de manga larga en tono denim con microestampado. Un toque diferente para tus looks casuales.",
+      "details": [
+        "100 % algodón",
+        "Fit regular",
+        "Manga larga"
+      ]
+    },
+    {
+      "id": "camisa-cuadros",
+      "name": "Camisa de Cuadros",
+      "category": "camisas",
+      "type": "Camisa",
+      "gender": "Hombre",
+      "price": 129000,
+      "compareAt": 159000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/img/products/cuadros.webp",
+        "/assets/img/products/cuadros-alt.webp"
+      ],
+      "badges": [],
+      "featured": true,
+      "short": "Cuadros en tonos tierra, para usar abierta o cerrada.",
+      "description": "Camisa de franela liviana con cuadros en tonos tierra y negro. Úsala abierta sobre una camiseta o abotonada.",
+      "details": [
+        "Franela de algodón",
+        "Fit regular",
+        "Dos bolsillos frontales"
+      ]
+    },
+    {
+      "id": "camiseta-petroleo",
+      "name": "Camiseta Verde Petróleo",
+      "category": "camisas",
+      "type": "Camiseta",
+      "gender": "Unisex",
+      "price": 79000,
+      "compareAt": 89000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/img/products/petroleo.webp",
+        "/assets/img/products/petroleo-alt.webp"
+      ],
+      "badges": [],
+      "featured": false,
+      "short": "Color profundo, tacto suave.",
+      "description": "Camiseta en verde petróleo de algodón suave con acabado lavado. Cómoda, versátil y con mucha personalidad.",
+      "details": [
+        "100 % algodón",
+        "Fit regular",
+        "Acabado lavado"
+      ]
+    },
+    {
+      "id": "camiseta-rosa",
+      "name": "Camiseta Rosa Pastel",
+      "category": "camisas",
+      "type": "Camiseta",
+      "gender": "Unisex",
+      "price": 79000,
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "images": [
+        "/assets/img/products/rosa.webp",
+        "/assets/img/products/rosa-alt.webp"
+      ],
+      "badges": [],
+      "featured": false,
+      "short": "Rosa pastel con estampado frontal. Para un look relajado.",
+      "description": "Camiseta en rosa pastel de algodón suave y corte regular. Fresca para el clima cálido.",
+      "details": [
+        "100 % algodón",
+        "Fit regular",
+        "Lavar en frío"
+      ]
+    }
+  ]
+}

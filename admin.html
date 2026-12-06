@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es-CO" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedidos · Panel I WANT IT</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0b0a08">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=1">
+</head>
+<body class="page-admin" data-no-lenis>
+  <script src="/assets/js/layout.js?v=1"></script>
+  <main id="main" class="page-top">
+    <div class="wrap">
+      <span class="eyebrow">Panel privado</span>
+      <h1 class="h-l" style="margin:14px 0 24px">Pedidos <span class="accent gold-text">I WANT IT</span></h1>
+
+      <form class="panel admin-login" id="login">
+        <h2>Ingresar</h2>
+        <div class="field"><label for="key">Clave de administrador (ADMIN_KEY)</label><input id="key" type="password" autocomplete="current-password" required></div>
+        <p class="err" id="loginErr" style="color:var(--err);font-size:13px;margin-top:10px"></p>
+        <button class="btn btn--gold btn--block" style="margin-top:12px">Ver pedidos</button>
+      </form>
+
+      <div id="dash" hidden>
+        <div class="status-row" id="statusRow"></div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:center;margin-bottom:16px">
+          <div class="filters" id="stFilter">
+            <button class="filter" data-st="" aria-pressed="true">Todos</button>
+            <button class="filter" data-st="APPROVED" aria-pressed="false">Aprobados</button>
+            <button class="filter" data-st="PENDING" aria-pressed="false">Pendientes</button>
+            <button class="filter" data-st="DECLINED" aria-pressed="false">Rechazados</button>
+          </div>
+          <div style="display:flex;gap:8px"><button class="btn btn--sm" id="refresh">Actualizar</button><button class="btn btn--sm" id="csv">Exportar CSV</button><button class="btn btn--sm" id="logout">Salir</button></div>
+        </div>
+        <div class="table-wrap"><table class="orders"><thead><tr><th>Fecha</th><th>Referencia</th><th>Cliente</th><th>Ciudad</th><th>Productos</th><th>Total</th><th>Estado</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <p class="muted" style="font-size:13px;margin-top:14px">Haz clic en un pedido para ver los datos de envío. Los estados se actualizan automáticamente con el webhook de Wompi.</p>
+      </div>
+    </div>
+  </main>
+  <script src="/assets/js/core.js?v=1" defer></script>
+  <script src="/assets/js/admin.js?v=1" defer></script>
+</body>
+</html>

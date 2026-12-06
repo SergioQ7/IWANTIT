@@ -1,22 +1,15 @@
 {
-  "name": "iwantit",
+  "name": "iwantit-store",
   "version": "1.0.0",
-  "main": "index.js",
+  "private": true,
+  "description": "Tienda online I WANT IT — perfumes y camisas, pagos con Wompi (Colombia).",
+  "type": "module",
+  "engines": { "node": ">=20" },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "node tools/dev-server.mjs",
+    "test:api": "node tools/test-api.mjs"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/SergioQ7/IWANTIT.git"
-  },
-  "author": "",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/SergioQ7/IWANTIT/issues"
-  },
-  "homepage": "https://github.com/SergioQ7/IWANTIT#readme",
-  "description": "",
-  "devDependencies": {
-    "sass": "^1.55.0"
+  "dependencies": {
+    "@vercel/blob": "^2.9.0"
   }
 }

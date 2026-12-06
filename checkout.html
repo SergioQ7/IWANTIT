@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="es-CO" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Finalizar compra · I WANT IT</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0a08">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://checkout.wompi.co">
+  <link rel="stylesheet" href="/assets/css/styles.css?v=1">
+</head>
+<body class="page-checkout" data-no-lenis>
+  <script src="/assets/js/layout.js?v=1"></script>
+  <main id="main" class="page-top">
+    <div class="wrap">
+      <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span aria-hidden="true">/</span><a href="#" data-open-cart>Carrito</a><span aria-hidden="true">/</span><span>Pago</span></nav>
+      <h1 class="h-l" style="margin:14px 0 30px">Finalizar <span class="accent gold-text">compra</span></h1>
+
+      <div id="coEmpty" hidden class="panel" style="text-align:center;padding:60px 20px">
+        <h2 class="h-m" style="margin-bottom:12px">Tu carrito está vacío</h2>
+        <p class="muted">Agrega productos para continuar con el pago.</p>
+        <a class="btn btn--gold" href="/tienda" style="margin-top:24px">Ir a la tienda</a>
+      </div>
+
+      <form class="co" id="coForm" novalidate>
+        <div>
+          <div id="coAlert"></div>
+          <section class="panel">
+            <h2><i>1</i> Tus datos</h2>
+            <div class="fields">
+              <div class="field field--full"><label for="fullName">Nombre y apellido <em>*</em></label><input id="fullName" name="fullName" autocomplete="name" required maxlength="80"><span class="err"></span></div>
+              <div class="field"><label for="email">Correo electrónico <em>*</em></label><input id="email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="120"><span class="err"></span></div>
+              <div class="field"><label for="phone">Celular <em>*</em></label><div class="phone"><span>+57</span><input id="phone" name="phone" type="tel" autocomplete="tel-national" inputmode="numeric" placeholder="300 123 4567" required maxlength="14"></div><span class="err"></span></div>
+              <div class="field"><label for="legalIdType">Tipo de documento <em>*</em></label><select id="legalIdType" name="legalIdType" required></select><span class="err"></span></div>
+              <div class="field"><label for="legalId">Número de documento <em>*</em></label><input id="legalId" name="legalId" inputmode="numeric" autocomplete="off" required maxlength="20"><span class="err"></span></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2><i>2</i> Dirección de envío</h2>
+            <div class="fields">
+              <div class="field"><label for="department">Departamento <em>*</em></label><select id="department" name="department" required></select><span class="err"></span></div>
+              <div class="field"><label for="city">Ciudad o municipio <em>*</em></label><input id="city" name="city" autocomplete="address-level2" required maxlength="60" list="cities"><datalist id="cities"></datalist><span class="err"></span></div>
+              <div class="field field--full"><label for="address">Dirección <em>*</em></label><input id="address" name="address" autocomplete="street-address" placeholder="Calle 10 # 20-30" required maxlength="120"><span class="err"></span></div>
+              <div class="field field--full"><label for="details">Apartamento, barrio o referencia</label><input id="details" name="details" placeholder="Apto 501, Torre 2, barrio…" maxlength="120"><span class="err"></span></div>
+              <div class="field field--full"><label for="notes">Notas del pedido (opcional)</label><textarea id="notes" name="notes" maxlength="300" placeholder="¿Es un regalo? ¿Horario de entrega?"></textarea></div>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2><i>3</i> Pago</h2>
+            <p class="muted">Al continuar se abrirá la ventana segura de <b style="color:var(--text)">Wompi</b> (Bancolombia) para que pagues con el medio que prefieras. I WANT IT nunca ve ni guarda los datos de tu tarjeta.</p>
+            <div class="methods"><span>Nequi</span><span>PSE</span><span>Tarjeta crédito / débito</span><span>Botón Bancolombia</span><span>Daviplata</span><span>Corresponsales</span></div>
+            <div id="modeNote"></div>
+          </section>
+        </div>
+
+        <aside class="summary">
+          <section class="panel">
+            <h2>Resumen <span class="muted" id="sumCount" style="letter-spacing:0;text-transform:none;font-weight:500"></span></h2>
+            <div id="sumLines"></div>
+            <div class="totals" style="margin-top:18px">
+              <div><span>Subtotal</span><span id="sumSub"></span></div>
+              <div><span>Envío</span><span id="sumShip"></span></div>
+              <div class="total"><span>Total</span><span id="sumTotal"></span></div>
+            </div>
+            <p id="sumFree" class="muted" style="font-size:13px"></p>
+            <label class="check"><input type="checkbox" id="terms" required> <span>Acepto los <a href="/politicas#terminos" target="_blank">términos y condiciones</a> y la <a href="/politicas#privacidad" target="_blank">política de tratamiento de datos</a>.</span></label>
+            <button class="btn btn--gold btn--block" type="submit" id="payBtn">Pagar de forma segura <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+            <div class="lock" style="justify-content:center;width:100%"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg> Pago procesado por Wompi</div>
+          </section>
+        </aside>
+      </form>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="/assets/js/core.js?v=1" defer></script>
+  <script src="/assets/js/checkout.js?v=1" defer></script>
+</body>
+</html>

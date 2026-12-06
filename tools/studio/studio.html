@@ -1,0 +1,285 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script type="importmap">{"imports":{"three":"./three/build/three.module.js","three/addons/":"./three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { Reflector } from 'three/addons/objects/Reflector.js';
+import { EffectComposer } from 'three/addons/postprocessing/EffectComposer.js';
+import { RenderPass } from 'three/addons/postprocessing/RenderPass.js';
+import { UnrealBloomPass } from 'three/addons/postprocessing/UnrealBloomPass.js';
+import { OutputPass } from 'three/addons/postprocessing/OutputPass.js';
+
+const P = new URLSearchParams(location.search);
+const W = +P.get('w') || 1600, H = +P.get('h') || 900;
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
+renderer.setPixelRatio(1);
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+function studioEnv() {
+  const s = new THREE.Scene(); const V = THREE.Vector3;
+  s.add(new THREE.Mesh(new THREE.SphereGeometry(30, 32, 16), new THREE.MeshBasicMaterial({ color: 0x070605, side: THREE.BackSide })));
+  const panel = (w, h, color, k, pos) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), side: THREE.DoubleSide })); m.position.copy(pos); m.lookAt(0, 1.5, 0); s.add(m); };
+  panel(12, 4, 0xffffff, 1.1, new V(0, 11, 1));
+  panel(1.4, 9, 0xffd9a8, 4.5, new V(-8, 3.5, 1.5));
+  panel(1.4, 9, 0xffe6c2, 4.5, new V(8, 3.5, 1.5));
+  panel(1.6, 7, 0xfff4e6, 3.2, new V(-4.5, 3.5, 9)); panel(1.2, 6, 0xffe2c0, 2.2, new V(5, 3.5, 8));
+  panel(9, 1.2, 0xffb45a, 3, new V(0, 1.2, -10));
+  return s;
+}
+scene.environment = pmrem.fromScene(studioEnv(), 0.02).texture;
+scene.environmentIntensity = 1.0;
+
+// ---------- fondo ----------
+function radialTex(stops, size = 1024) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d');
+  const gr = g.createRadialGradient(size / 2, size * 0.42, 0, size / 2, size / 2, size * 0.75);
+  stops.forEach(([o, col]) => gr.addColorStop(o, col));
+  g.fillStyle = gr; g.fillRect(0, 0, size, size);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
+}
+function vTex(stops){const c=document.createElement('canvas');c.width=4;c.height=1024;const g=c.getContext('2d');const gr=g.createLinearGradient(0,0,0,1024);stops.forEach(([o,col])=>gr.addColorStop(o,col));g.fillStyle=gr;g.fillRect(0,0,4,1024);const t=new THREE.CanvasTexture(c);t.colorSpace=THREE.SRGBColorSpace;return t;}
+scene.background = radialTex([[0, '#3a2c1c'], [0.45, '#15110c'], [1, '#050404']]);
+scene.fog = new THREE.Fog(0x090806, 14, 40);
+
+// ---------- materiales ----------
+const M = {
+  gold: new THREE.MeshPhysicalMaterial({ color: 0xcfa24e, metalness: 1, roughness: 0.24, clearcoat: 0.4, clearcoatRoughness: 0.15, envMapIntensity: 1.0 }),
+  goldBrushed: new THREE.MeshPhysicalMaterial({ color: 0xc99a45, metalness: 1, roughness: 0.38, envMapIntensity: 1.2 }),
+  rosegold: new THREE.MeshPhysicalMaterial({ color: 0xe0a08a, metalness: 1, roughness: 0.2, clearcoat: 0.5, envMapIntensity: 1.3 }),
+  silver: new THREE.MeshPhysicalMaterial({ color: 0xdfe3e8, metalness: 1, roughness: 0.16, envMapIntensity: 1.3 }),
+  black: new THREE.MeshPhysicalMaterial({ color: 0x121214, metalness: 0.35, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2.8 }),
+};
+function glass(opts = {}) {
+  return new THREE.MeshPhysicalMaterial(Object.assign({
+    color: 0xffffff, metalness: 0, roughness: 0.03, transmission: 1, thickness: 0.6, ior: 1.5,
+    clearcoat: 1, clearcoatRoughness: 0.03, specularIntensity: 1, envMapIntensity: 1.5,
+    attenuationColor: new THREE.Color(0xf5efe6), attenuationDistance: 3
+  }, opts));
+}
+function liquid(color, emissive = 0.08) {
+  return new THREE.MeshPhysicalMaterial({ color, roughness: 0.08, metalness: 0, clearcoat: 1, sheen: 0.4, sheenColor: new THREE.Color(0xffffff),
+    emissive: new THREE.Color(color), emissiveIntensity: emissive, envMapIntensity: 0.8 });
+}
+
+function labelTex(text, sub, col = '#d9b46a', bg = null) {
+  const c = document.createElement('canvas'); c.width = 1024; c.height = 512;
+  const g = c.getContext('2d');
+  if (bg) { g.fillStyle = bg; g.fillRect(0, 0, 1024, 512); }
+  g.strokeStyle = col; g.lineWidth = 6; g.strokeRect(40, 40, 944, 432);
+  g.lineWidth = 2; g.strokeRect(60, 60, 904, 392);
+  g.fillStyle = col; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.font = '600 120px Georgia, serif'; g.fillText(text, 512, 220);
+  g.font = '500 44px Georgia, serif'; g.fillText(sub, 512, 350);
+  const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
+}
+
+// ---------- botellas ----------
+function lathePts(profile) { return profile.map(([x, y]) => new THREE.Vector2(x, y)); }
+
+const SPECS = {
+  noir:  { kind: 'box', w: 1.5, h: 1.95, d: 0.78, r: 0.1, mat: () => M.black, cap: 'cyl', capR: 0.33, capH: 0.8, metal: 'gold', label: ['NOIR', 'EAU DE PARFUM'] },
+  ambar: { kind: 'box', w: 1.5, h: 1.5, d: 1.0, r: 0.2, mat: () => glass({ attenuationColor: new THREE.Color(0xffe2b0), attenuationDistance: 2.5 }), liq: 0xc8730f, fill: 0.84, cap: 'cube', capR: 0.34, capH: 0.68, metal: 'gold', label: ['AMBRE', 'EAU DE PARFUM'] },
+  rose:  { kind: 'lathe', profile: [[0, 0], [0.62, 0], [0.86, 0.12], [0.98, 0.55], [0.96, 0.98], [0.78, 1.42], [0.36, 1.68], [0.24, 1.74], [0, 1.74]], mat: () => glass({ attenuationColor: new THREE.Color(0xffe6ea), attenuationDistance: 3 }), liq: 0xf09aa6, fill: 0.78, cap: 'sphere', capR: 0.42, metal: 'rosegold' },
+  oud:   { kind: 'octa', rTop: 0.62, rBot: 0.7, h: 2.35, mat: () => glass({ attenuationColor: new THREE.Color(0x8a6a50), attenuationDistance: 2.5, roughness: 0.05 }), liq: 0x8a3412, fill: 0.86, cap: 'tower', capR: 0.3, capH: 0.95, metal: 'gold', label: ['OUD', 'EXTRAIT DE PARFUM'] },
+  azur:  { kind: 'cyl', rTop: 0.66, rBot: 0.66, h: 2.05, mat: () => glass({ attenuationColor: new THREE.Color(0xd8ecff), attenuationDistance: 3 }), liq: 0x1d5fae, fill: 0.86, cap: 'cyl', capR: 0.36, capH: 0.62, metal: 'silver', label: ['AZUR', 'EAU DE TOILETTE'] },
+  blanc: { kind: 'box', w: 1.35, h: 1.8, d: 0.95, r: 0.42, mat: () => glass({ roughness: 0.42, attenuationColor: new THREE.Color(0xffffff), attenuationDistance: 2, thickness: 1 }), liq: 0xf2e6cf, fill: 0.82, cap: 'cyl', capR: 0.36, capH: 0.58, metal: 'gold', label: ['BLANC', 'EAU DE PARFUM'] },
+};
+
+function makeCap(s, metal) {
+  const g = new THREE.Group();
+  const mat = M[metal];
+  if (s.cap === 'cyl') {
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(s.capR, s.capR, s.capH, 96, 1), mat); m.position.y = s.capH / 2; g.add(m);
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(s.capR * 0.98, 0.012, 12, 96), M.goldBrushed); ring.rotation.x = Math.PI / 2; ring.position.y = s.capH * 0.12; g.add(ring);
+  } else if (s.cap === 'cube') {
+    const m = new THREE.Mesh(new RoundedBoxGeometry(s.capH, s.capH, s.capH, 6, 0.05), mat); m.position.y = s.capH / 2; m.rotation.y = Math.PI / 4; g.add(m);
+  } else if (s.cap === 'sphere') {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(s.capR, 96, 64), mat); m.position.y = s.capR * 0.92; g.add(m);
+  } else if (s.cap === 'tower') {
+    let y = 0; [[0.34, 0.16], [0.26, 0.42], [0.36, 0.12], [0.18, 0.22]].forEach(([r, h], i) => {
+      const geo = i === 1 ? new THREE.CylinderGeometry(r, r, h, 8) : new THREE.CylinderGeometry(r, r, h, 96);
+      const m = new THREE.Mesh(geo, i % 2 ? M.goldBrushed : mat); m.position.y = y + h / 2; y += h; g.add(m);
+    });
+    const tip = new THREE.Mesh(new THREE.SphereGeometry(0.12, 48, 32), mat); tip.position.y = y + 0.08; g.add(tip);
+  }
+  return g;
+}
+
+function makeBottle(key) {
+  const s = SPECS[key];
+  const group = new THREE.Group(); group.name = key;
+  const mat = s.mat();
+  let body, liq = null, topY, frontZ = 0, bodyH;
+  if (s.kind === 'box') {
+    body = new THREE.Mesh(new RoundedBoxGeometry(s.w, s.h, s.d, 10, s.r), mat); body.position.y = s.h / 2; topY = s.h; frontZ = s.d / 2; bodyH = s.h;
+    if (s.liq) { const lh = (s.h - 0.5) * s.fill; liq = new THREE.Mesh(new RoundedBoxGeometry(s.w - 0.42, lh, s.d - 0.42, 8, Math.max(0.04, s.r - 0.16)), liquid(s.liq)); liq.position.y = 0.26 + lh / 2; }
+  } else if (s.kind === 'lathe') {
+    body = new THREE.Mesh(new THREE.LatheGeometry(lathePts(s.profile), 128), mat); topY = s.profile.at(-1)[1]; frontZ = 0.98; bodyH = topY;
+    if (s.liq) { const inner = s.profile.filter(([x, y]) => y <= topY * s.fill).map(([x, y]) => [Math.max(0, x - 0.17), Math.max(0.12, y)]); inner.push([0, inner.at(-1)[1]]); inner.unshift([0, 0.12]); liq = new THREE.Mesh(new THREE.LatheGeometry(lathePts(inner), 96), liquid(s.liq)); }
+  } else {
+    const seg = s.kind === 'octa' ? 8 : 128;
+    body = new THREE.Mesh(new THREE.CylinderGeometry(s.rTop, s.rBot, s.h, seg, 1), mat); body.position.y = s.h / 2; topY = s.h; frontZ = s.rBot * (s.kind === 'octa' ? 0.93 : 1); bodyH = s.h;
+    if (s.kind === 'octa') body.rotation.y = Math.PI / 8;
+    if (s.liq) { const lh = (s.h - 0.3) * s.fill; liq = new THREE.Mesh(new THREE.CylinderGeometry(s.rTop - 0.18, s.rBot - 0.18, lh, seg), liquid(s.liq, 0.12)); liq.position.y = 0.2 + lh / 2; if (s.kind === 'octa') liq.rotation.y = Math.PI / 8; }
+  }
+  group.add(body); if (liq) group.add(liq);
+  // cuello
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.19, 0.16, 64), M[s.metal]); neck.position.y = topY + 0.08; group.add(neck);
+  const cap = makeCap(s, s.metal); cap.position.y = topY + 0.15; cap.name = 'cap'; group.add(cap);
+  // etiqueta
+  if (s.label) {
+    const lw = s.kind === 'box' ? Math.min(s.w * 0.62, 0.95) : 0.82, lh = lw * 0.5;
+    const plaque = new THREE.Mesh(new THREE.PlaneGeometry(lw, lh), new THREE.MeshPhysicalMaterial({ map: labelTex(...s.label), transparent: true, metalness: 0.6, roughness: 0.3, emissive: 0xffffff, emissiveMap: null, emissiveIntensity: 0, envMapIntensity: 1 }));
+    plaque.position.set(0, bodyH * 0.5, frontZ + 0.004); group.add(plaque);
+  }
+  group.userData = { topY: topY + 0.15, cap };
+  return group;
+}
+
+// ---------- suelo reflectivo ----------
+const floorGeo = new THREE.CircleGeometry(40, 64);
+const mirror = new Reflector(floorGeo, { clipBias: 0.003, textureWidth: W, textureHeight: H, color: 0x262626 });
+// limita valores HDR del reflejo (evita destellos gigantes con el bloom)
+mirror.material.fragmentShader = mirror.material.fragmentShader.replace('blendOverlay( base.rgb, color )', 'blendOverlay( min( base.rgb, vec3( 1.0 ) ), color )');
+mirror.rotation.x = -Math.PI / 2; scene.add(mirror);
+const fade = new THREE.Mesh(new THREE.CircleGeometry(40, 64), new THREE.MeshBasicMaterial({ map: radialTex([[0, 'rgba(10,8,6,0.25)'], [0.1, 'rgba(10,8,6,0.6)'], [0.28, 'rgba(9,8,6,1)'], [1, 'rgba(9,8,6,1)']]), transparent: true, depthWrite: false }));
+fade.rotation.x = -Math.PI / 2; fade.position.y = 0.002; scene.add(fade);
+
+// ---------- luces ----------
+const key = new THREE.SpotLight(0xfff3e0, 28, 30, 0.5, 0.6, 1.2); key.position.set(-4, 6, 6); scene.add(key); scene.add(key.target);
+const rimL = new THREE.SpotLight(0xffc46b, 45, 30, 0.45, 0.5, 1.2); rimL.position.set(-5, 3.5, -4); scene.add(rimL); scene.add(rimL.target);
+const rimR = new THREE.SpotLight(0xffd28a, 45, 30, 0.45, 0.5, 1.2); rimR.position.set(5, 3.5, -4); scene.add(rimR); scene.add(rimR.target);
+const top = new THREE.PointLight(0xffe2b0, 1.2, 12); top.position.set(0, 6, 1.5); scene.add(top);
+const sweep = new THREE.PointLight(0xffffff, 0, 8); scene.add(sweep);
+
+// ---------- polvo dorado ----------
+function dotTex() { const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'); const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,236,190,1)'); gr.addColorStop(0.3, 'rgba(240,190,100,0.55)'); gr.addColorStop(1, 'rgba(240,190,100,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); return new THREE.CanvasTexture(c); }
+const N = 900, seeds = [];
+const dustGeo = new THREE.BufferGeometry(); const dpos = new Float32Array(N * 3);
+let rng = 12345; const rand = () => (rng = (rng * 16807) % 2147483647) / 2147483647;
+for (let i = 0; i < N; i++) seeds.push({ x: (rand() - 0.5) * 16, y: rand() * 7, z: (rand() - 0.5) * 12 - 1, s: 0.3 + rand(), ph: rand() * Math.PI * 2 });
+dustGeo.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
+const dust = new THREE.Points(dustGeo, new THREE.PointsMaterial({ size: 0.06, map: dotTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: 0xffd9a0 }));
+scene.add(dust);
+function updateDust(t, loops = 1, burst = 0, origin = null) {
+  for (let i = 0; i < N; i++) {
+    const s = seeds[i];
+    let y = (s.y + t * loops * 7 * (0.25 + s.s * 0.15)) % 7;
+    let x = s.x + Math.sin(s.ph + t * Math.PI * 2 * loops) * 0.25;
+    let z = s.z + Math.cos(s.ph + t * Math.PI * 2 * loops) * 0.25;
+    if (burst > 0 && origin && i < 260) { // spray
+      const a = s.ph, sp = burst * (1.5 + s.s * 2.5);
+      x = origin.x + Math.cos(a) * sp * 0.9; y = origin.y + burst * (0.6 + s.s) * 1.6 + Math.sin(a * 3) * 0.2; z = origin.z + Math.sin(a) * sp * 0.6 + burst * 1.2;
+    }
+    // evita partículas pegadas al lente (se ven como destellos gigantes)
+    if (typeof camera !== 'undefined') { const dx = x - camera.position.x, dy = y - camera.position.y, dz = z - camera.position.z; if (dx * dx + dz * dz < 6.25 || dx * dx + dy * dy + dz * dz < 9) y = -50; } // también su reflejo en el piso
+    dpos[i * 3] = x; dpos[i * 3 + 1] = y; dpos[i * 3 + 2] = z;
+  }
+  dustGeo.attributes.position.needsUpdate = true;
+}
+
+// ---------- cámara y post ----------
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 100);
+const composer = new EffectComposer(renderer);
+composer.setSize(W, H);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.18, 0.45, 0.96); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+const seg = (t, a, b) => clamp((t - a) / (b - a));
+const lerp = (a, b, t) => a + (b - a) * t;
+
+// ---------- modos ----------
+const mode = P.get('mode') || 'product';
+const EXL = +(P.get('exl') ?? 1), SW = +(P.get('sw') ?? 1);
+const bottles = {};
+let setFrame;
+
+if (mode === 'product') {
+  const k = P.get('bottle') || 'noir';
+  const b = makeBottle(k); scene.add(b); bottles[k] = b;
+  const angle = +(P.get('angle') || -0.45);
+  b.rotation.y = angle;
+  const hTot = b.userData.topY + 0.9;
+  const close = P.get('close') === '1';
+  fade.material.map = radialTex([[0, 'rgba(120,82,40,0.10)'], [0.05, 'rgba(92,62,30,0.45)'], [0.14, 'rgba(48,33,18,0.88)'], [0.3, 'rgba(16,12,8,1)'], [1, 'rgba(8,7,5,1)']]);
+  rimL.intensity = 55; rimR.intensity = 55; key.intensity = 36;
+  bloom.strength = 0.07;
+  setFrame = () => {
+    camera.fov = 26; camera.aspect = W / H; camera.updateProjectionMatrix();
+    if (close) { camera.position.set(hTot * 0.35, hTot * 1.5, hTot * 2.5); camera.lookAt(0, hTot * 0.5, 0); }
+    else { camera.fov = 24; camera.updateProjectionMatrix(); camera.position.set(0, hTot * 1.45, 7.6 + hTot * 1.7); camera.lookAt(0, hTot * 0.5, 0); }
+    key.target.position.set(0, 1, 0); rimL.target.position.set(0, 1.2, 0); rimR.target.position.set(0, 1.2, 0);
+    sweep.intensity = 2 * SW; sweep.position.set(1.8, hTot * 0.8, 2.6);
+    updateDust(0.37);
+    dust.material.size = 0.045;
+  };
+} else if (mode === 'lineup' || mode === 'hero') {
+  const order = ['azur', 'rose', 'noir', 'oud', 'ambar', 'blanc'];
+  const xs = [-5.4, -3.3, -1.1, 1.2, 3.4, 5.5], zs = [-1.6, -0.6, 0.4, 0.2, -0.7, -1.7];
+  order.forEach((k, i) => { const b = makeBottle(k); b.position.set(xs[i], 0, zs[i]); b.rotation.y = -0.25 + i * 0.12; scene.add(b); bottles[k] = b; });
+  setFrame = (t) => {
+    const a = Math.sin(t * Math.PI * 2) * 0.18;
+    const R = mode === 'hero' ? 15.5 : 15;
+    camera.fov = 30; camera.aspect = W / H; camera.updateProjectionMatrix();
+    camera.position.set(Math.sin(a) * R, 2.3 + Math.sin(t * Math.PI * 4) * 0.12, Math.cos(a) * R);
+    camera.lookAt(0, mode === 'hero' ? 3.35 : 1.25, 0);
+    key.target.position.set(0, 1, 0); rimL.target.position.set(-2, 1.2, 0); rimR.target.position.set(2, 1.2, 0);
+    sweep.intensity = mode === 'hero' ? 2.5 : 5; sweep.position.set(Math.sin(t * Math.PI * 2) * 7, 2.2, 2.2);
+    updateDust(t, 1);
+  };
+} else if (mode === 'seq') {
+  // Secuencia controlada por scroll: botella héroe + colección que entra desde los lados
+  key.intensity = 40; rimL.intensity = 40; rimR.intensity = 40;
+  bloom.strength = 0.12;
+  fade.material.map = radialTex([[0, 'rgba(70,48,24,0.15)'], [0.06, 'rgba(50,35,18,0.5)'], [0.16, 'rgba(20,15,10,0.92)'], [0.32, 'rgba(9,8,6,1)'], [1, 'rgba(9,8,6,1)']]);
+  const hero = makeBottle('noir'); scene.add(hero); bottles.noir = hero;
+  const extras = ['ambar', 'rose', 'oud', 'azur'];
+  const ex = [[-3.9, -1.6], [-2.1, -2.6], [2.1, -2.6], [3.9, -1.6]];
+  extras.forEach((k, i) => { const b = makeBottle(k); b.position.set(ex[i][0] * 4, 0, ex[i][1]); b.rotation.y = (i - 1.5) * -0.25; scene.add(b); bottles[k] = b; });
+  const exL = extras.map((k, i) => { const l = new THREE.SpotLight(0xffd59a, 0, 16, 0.4, 0.6, 1.3); l.position.set(ex[i][0] * 1.1, 5.5, ex[i][1] + 3.5); l.target = bottles[k]; scene.add(l); return l; });
+  setFrame = (t) => {
+    const cap = hero.userData.cap, topY = hero.userData.topY;
+    // 0-.4: giro + acercamiento | .38-.64: la tapa sube + spray dorado | .64-1: se aleja y entra la colección
+    hero.rotation.y = lerp(-0.9, Math.PI * 2 - 0.9, ease(t));
+    const capUp = ease(seg(t, 0.36, 0.48)) - ease(seg(t, 0.6, 0.7));
+    cap.position.y = topY + capUp * 0.95;
+    cap.rotation.y = capUp * 1.6;
+    const open = ease(seg(t, 0.32, 0.46)) - ease(seg(t, 0.6, 0.72));
+    const out = ease(seg(t, 0.64, 1));
+    const dist = lerp(12, 7.4, ease(seg(t, 0, 0.4))) + out * 7.5;
+    const camY = lerp(1.9, 2.3, ease(seg(t, 0, 0.4))) + open * 0.6 + out * 0.9;
+    const lookY = lerp(1.35, 1.5, ease(seg(t, 0, 0.4))) + open * 0.75 - out * 0.15;
+    camera.fov = 30; camera.aspect = W / H; camera.updateProjectionMatrix();
+    camera.position.set(Math.sin(t * 2.2) * 1.1, camY, dist); camera.lookAt(0, lookY, -out * 1.2);
+    key.target.position.set(0, 1, 0); rimL.target.position.set(0, 1.2, 0); rimR.target.position.set(0, 1.2, 0);
+    sweep.intensity = 2 * SW; sweep.position.set(lerp(-3, 3, ease(seg(t, 0, 0.45))), 2.8, 2.6);
+    extras.forEach((k, i) => {
+      const p = ease(seg(t, 0.68 + i * 0.03, 0.9 + i * 0.025));
+      bottles[k].position.x = lerp(ex[i][0] * 1.7, ex[i][0], p);
+      bottles[k].position.z = lerp(ex[i][1] - 7, ex[i][1], p);
+      bottles[k].visible = p > 0.001;
+      exL[i].intensity = p * p * 45 * EXL;
+    });
+    const spray = seg(t, 0.44, 0.64);
+    updateDust(t, 1, spray > 0 && spray < 1 ? spray : 0, new THREE.Vector3(0, topY + 0.2, 0.25));
+    dust.material.size = lerp(0.05, 0.075, spray);
+  };
+}
+
+window.renderFrame = (t) => { setFrame(t); if (P.get('nodust')) dust.visible = false; if (P.get('nomirror')) mirror.visible = false; if (P.get('nobloom')) bloom.strength = 0; composer.render(); return true; };
+window.capture = (type = 'image/png', q = 0.92) => canvas.toDataURL(type, q);
+window.__ready = true;
+</script></body></html>

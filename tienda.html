@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es-CO" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Tienda · I WANT IT | Perfumes y camisas</title>
+  <meta name="description" content="Compra perfumes y camisas en I WANT IT. Envío a toda Colombia y pago seguro con Nequi, PSE, tarjetas y Bancolombia.">
+  <meta name="theme-color" content="#0b0a08">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:title" content="Tienda · I WANT IT">
+  <meta property="og:image" content="/assets/img/brand/og.jpg">
+  <link rel="preload" href="/assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=1">
+</head>
+<body class="page-shop">
+  <script src="/assets/js/layout.js?v=1"></script>
+  <main id="main" class="page-top">
+    <div class="wrap">
+      <div class="shop-head">
+        <div>
+          <nav class="crumbs" aria-label="Ruta"><a href="/">Inicio</a><span aria-hidden="true">/</span><span id="crumbCat">Tienda</span></nav>
+          <h1 class="h-xl" id="shopTitle" style="margin-top:16px">La <span class="accent gold-text">tienda</span></h1>
+        </div>
+        <p class="lead" id="shopDesc">Perfumes y camisas seleccionados para que te veas y huelas increíble.</p>
+      </div>
+
+      <div class="toolbar" id="toolbar">
+        <div class="filters" role="group" aria-label="Categoría" id="catFilters">
+          <button class="filter" data-cat="" aria-pressed="true">Todo</button>
+          <button class="filter" data-cat="perfumes" aria-pressed="false">Perfumes</button>
+          <button class="filter" data-cat="camisas" aria-pressed="false">Camisas</button>
+          <span style="width:1px;background:var(--line-2);margin:0 4px"></span>
+          <button class="filter" data-gender="Hombre" aria-pressed="false">Hombre</button>
+          <button class="filter" data-gender="Mujer" aria-pressed="false">Mujer</button>
+          <button class="filter" data-gender="Unisex" aria-pressed="false">Unisex</button>
+          <button class="filter" data-sale aria-pressed="false">Ofertas</button>
+        </div>
+        <div class="toolbar__right">
+          <label class="search"><span class="sr-only">Buscar</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg><input id="q" type="search" placeholder="Buscar…" autocomplete="off"></label>
+          <label class="sr-only" for="sort">Ordenar</label>
+          <select class="select" id="sort">
+            <option value="">Destacados</option>
+            <option value="nuevos">Nuevos</option>
+            <option value="precio-asc">Precio: menor a mayor</option>
+            <option value="precio-desc">Precio: mayor a menor</option>
+            <option value="nombre">Nombre A–Z</option>
+          </select>
+        </div>
+      </div>
+      <p class="result-count" id="count" aria-live="polite" style="margin-bottom:18px"></p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/js/core.js?v=1" defer></script>
+  <script src="/assets/js/shop.js?v=1" defer></script>
+</body>
+</html>

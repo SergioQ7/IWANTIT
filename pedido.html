@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="es-CO" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Estado de tu pedido · I WANT IT</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0a08">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preload" href="/assets/fonts/montserrat-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/css/styles.css?v=1">
+</head>
+<body class="page-order" data-no-lenis>
+  <script src="/assets/js/layout.js?v=1"></script>
+  <main id="main" class="page-top section" style="padding-bottom:0">
+    <div class="wrap">
+      <div class="status" id="status" aria-live="polite">
+        <div class="status__icon wait" id="stIcon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="1.2" fill="currentColor"/></svg></div>
+        <span class="eyebrow" id="stEyebrow">Verificando</span>
+        <h1 id="stTitle" style="margin-top:14px">Estamos confirmando <span class="accent gold-text">tu pago</span></h1>
+        <p class="lead" id="stText">Esto toma solo unos segundos. No cierres esta página.</p>
+        <div class="panel receipt" id="receipt" hidden></div>
+        <div class="status__actions" id="stActions"></div>
+      </div>
+    </div>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/assets/js/core.js?v=1" defer></script>
+  <script src="/assets/js/order.js?v=1" defer></script>
+</body>
+</html>
