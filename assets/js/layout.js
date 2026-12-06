@@ -7,7 +7,6 @@
   d.documentElement.classList.add('js');
 
   var ICONS = {
-    bag: '<svg viewBox="0 0 175 220" fill="none" stroke-linecap="round" stroke-linejoin="round"><defs><linearGradient id="bagG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e3a6"/><stop offset=".45" stop-color="#d4af6a"/><stop offset="1" stop-color="#8a6a2f"/></linearGradient></defs><g stroke="url(#bagG)" stroke-width="9"><path pathLength="1" d="M12 48 L117 73 L117 210 L10 185 Q8 120 12 48 Z"/><path pathLength="1" d="M117 73 L163 52 L163 188 L117 210"/><path pathLength="1" d="M12 48 L62 39 L163 52"/><path pathLength="1" d="M57 58 C58 30 74 24 84 24 C96 24 102 40 101 67"/><path pathLength="1" d="M97 40 C99 18 110 12 121 12 C134 12 140 25 140 48"/></g></svg>',
     cart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 7h14l-1.2 12.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 7Z"/><path d="M9 10V6a3 3 0 0 1 6 0v4"/></svg>',
     search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg>',
     close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>',
@@ -43,7 +42,7 @@
     '<header class="hdr" id="hdr"><div class="wrap hdr__in">' +
       '<div class="hdr__left"><nav class="nav" aria-label="Principal">' + navHTML + '</nav>' +
         '<button class="icon-btn menu-toggle" id="menuToggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mmenu"><span></span><span></span><span></span></button></div>' +
-      '<a class="brand" href="/" aria-label="I WANT IT, inicio"><span class="brand__bag">' + ICONS.bag + '</span><span class="brand__name">I WANT IT</span></a>' +
+      '<a class="brand" href="/" aria-label="I WANT IT, inicio"><img class="brand__logo" src="/assets/img/brand/logo-h.svg" alt="I WANT IT" width="414" height="93"></a>' +
       '<div class="hdr__actions">' +
         '<a class="icon-btn" href="/tienda?buscar=1" aria-label="Buscar productos">' + ICONS.search + '</a>' +
         '<button class="icon-btn" id="cartBtn" aria-label="Abrir carrito" aria-controls="drawer">' + ICONS.cart + '<b class="cart-count" id="cartCount">0</b></button>' +
@@ -79,14 +78,14 @@
     el.outerHTML =
       '<footer class="ftr" id="contacto"><div class="wrap">' +
         '<div class="ftr__grid">' +
-          '<div class="ftr__brand"><a class="brand" href="/" style="justify-self:start"><span class="brand__bag">' + ICONS.bag + '</span><span class="brand__name">I WANT IT</span></a>' +
+          '<div class="ftr__brand"><a class="ftr__logo" href="/" aria-label="I WANT IT, inicio"><img src="/assets/img/brand/logo.svg" alt="I WANT IT · Lo quieres? Lo tienes" width="323" height="358" loading="lazy"></a>' +
             '<p>Perfumes y camisas con actitud. Lo quieres, lo tienes: compra fácil, paga seguro y recibe en toda Colombia.</p>' +
             '<div class="social"><a data-ig href="https://instagram.com/' + cfg.instagram + '" target="_blank" rel="noopener" aria-label="Instagram">' + ICONS.ig + '</a><a data-wa href="https://wa.me/' + cfg.whatsapp + '" target="_blank" rel="noopener" aria-label="WhatsApp">' + ICONS.wa + '</a></div></div>' +
           '<div><h5>Tienda</h5><ul><li><a href="/tienda?cat=perfumes">Perfumes</a></li><li><a href="/tienda?cat=camisas">Camisas</a></li><li><a href="/tienda?orden=nuevos">Nuevos</a></li><li><a href="/tienda">Ver todo</a></li></ul></div>' +
           '<div><h5>Ayuda</h5><ul><li><a href="/politicas#envios">Envíos</a></li><li><a href="/politicas#cambios">Cambios y devoluciones</a></li><li><a href="/politicas#terminos">Términos y condiciones</a></li><li><a href="/politicas#privacidad">Privacidad</a></li></ul></div>' +
           '<div><h5>Contacto</h5><ul><li><a data-wa href="https://wa.me/' + cfg.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a></li><li><a data-ig href="https://instagram.com/' + cfg.instagram + '" target="_blank" rel="noopener">@' + cfg.instagram + '</a></li><li><a href="/politicas#pagos">Pagos seguros con Wompi</a></li></ul></div>' +
         '</div>' +
-        '<div class="ftr__big" aria-hidden="true">I WANT IT</div>' +
+        '<div class="ftr__big" aria-hidden="true"></div>' +
         '<div class="ftr__bottom"><span>© <span data-year></span> I WANT IT · Hecho en Colombia</span><span>Pagos procesados por Wompi · <a href="/politicas">Políticas</a></span></div>' +
       '</div></footer>';
     var y = d.querySelector('[data-year]');

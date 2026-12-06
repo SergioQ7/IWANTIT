@@ -29,6 +29,7 @@ api/subscribe.js, status.js    Newsletter y modo de pagos
 tools/dev-server.mjs           Servidor local que imita Vercel
 tools/test-api.mjs             Pruebas de firmas y precios
 tools/studio/                  Estudio 3D con el que se renderizaron los perfumes
+tools/logo/                    Tu logo original y los scripts que lo pasan a vector (logo, favicon, imagen para redes)
 ```
 
 ## Probar en tu computador
@@ -95,6 +96,9 @@ Todo el catálogo está en `data/products.json`:
 
 ## Créditos de imágenes
 
+- Logo: el logo original de I WANT IT, vectorizado en `assets/img/brand/` (`logo.svg` completo,
+  `logo-h.svg` horizontal para el encabezado, `bag.svg`, `wordmark.svg`). Para regenerarlo:
+  `python3 tools/logo/trace_logo.py && node tools/logo/build.cjs`.
 - Perfumes, video y animación: renders 3D originales hechos para esta tienda (`tools/studio`).
 - Fotos de camisas y lookbook: [Unsplash](https://unsplash.com) (licencia Unsplash, uso comercial permitido).
   IDs: 1581655353564-df123a1eb820, 1574180566232-aaad1b5b8450, 1571455786673-9d9d6c194f90,

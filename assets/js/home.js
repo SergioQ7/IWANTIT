@@ -98,17 +98,21 @@
     loadFrame(0);
     if (!pl) return Promise.resolve();
     if (!gsap || reduced) { pl.remove(); d.documentElement.classList.add('loaded'); return Promise.resolve(); }
-    var paths = pl.querySelectorAll('path'), letters = pl.querySelectorAll('.preloader__name span'), bar = pl.querySelector('.preloader__bar i'), pct = pl.querySelector('.preloader__pct');
-    var minTime = seen ? 0.5 : 1.9;
+    var bag = pl.querySelectorAll('.pl-bag path'), letters = pl.querySelectorAll('.pl-letter'), tag = pl.querySelector('.pl-tag'), fill = pl.querySelector('.pl-fill'), pct = pl.querySelector('.preloader__pct');
+    var minTime = seen ? 0.6 : 2.1;
     var prog = { v: 0 };
+    gsap.set(fill, { scaleX: 0, transformOrigin: '0% 50%', opacity: 1 });
+    // Logo original: la bolsa se dibuja, "I WANT IT" sube letra por letra y la barra del logo marca el progreso
     var tl = gsap.timeline();
-    tl.to(paths, { strokeDashoffset: 0, duration: seen ? 0.5 : 1.3, ease: 'power2.inOut', stagger: 0.12 }, 0)
-      .fromTo(letters, { y: 0, yPercent: 110 }, { yPercent: 0, duration: 0.7, ease: 'power3.out', stagger: 0.04 }, seen ? 0.1 : 0.45);
+    tl.to(bag, { strokeDashoffset: 0, duration: seen ? 0.6 : 1.4, ease: 'power2.inOut' }, 0)
+      .to(bag, { fillOpacity: 1, strokeOpacity: 0, duration: 0.6, ease: 'power1.out' }, seen ? 0.3 : 1.05)
+      .fromTo(letters, { yPercent: -110, opacity: 1 }, { yPercent: 0, duration: 0.8, ease: 'power3.out', stagger: 0.05 }, seen ? 0.1 : 0.55)
+      .fromTo(tag, { opacity: 0, y: 6 }, { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' }, seen ? 0.25 : 1.05);
     var assets = Promise.all([videoReady, d.fonts ? d.fonts.ready : null, imgs[0]._p]);
     var timeout = new Promise(function (r) { setTimeout(r, 5000); });
     var loadedP = Promise.race([assets, timeout]);
     var tw = gsap.to(prog, { v: 0.85, duration: minTime, ease: 'power1.out', onUpdate: upd });
-    function upd() { bar.style.transform = 'scaleX(' + prog.v + ')'; pct.textContent = Math.round(prog.v * 100) + '%'; }
+    function upd() { gsap.set(fill, { scaleX: prog.v }); pct.textContent = Math.round(prog.v * 100) + '%'; }
     return Promise.all([loadedP, new Promise(function (r) { setTimeout(r, minTime * 1000); })]).then(function () {
       tw.kill();
       return new Promise(function (resolve) {

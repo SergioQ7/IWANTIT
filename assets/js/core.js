@@ -108,7 +108,7 @@
     if (dc) dc.textContent = n ? '(' + n + ')' : '';
     if (!body) return;
     if (!q.lines.length) {
-      body.innerHTML = '<div class="empty"><span style="display:block;width:64px;margin:0 auto 20px">' + ICONS.bag + '</span><h4>Tu carrito está vacío</h4><p>Lo quieres, lo tienes. Empieza por aquí:</p><a class="btn btn--gold" href="/tienda">Ver la tienda ' + ICONS.arrow + '</a></div>';
+      body.innerHTML = '<div class="empty"><img class="empty__bag" src="/assets/img/brand/bag.svg" alt="" width="64" height="83"><h4>Tu carrito está vacío</h4><p>Lo quieres, lo tienes. Empieza por aquí:</p><a class="btn btn--gold" href="/tienda">Ver la tienda ' + ICONS.arrow + '</a></div>';
       foot.innerHTML = ''; meter.style.display = 'none';
       return;
     }
